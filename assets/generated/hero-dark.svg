@@ -133,7 +133,7 @@
     <!-- Terminal Prompt Line -->
     <text x="74" y="210" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" fill="#22d3ee">$&gt;</text>
     <text x="96" y="210" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" fill="#64748b">telemetry.sync --scope=public --mode=autonomous --status=nominal</text>
-    <rect class="cursor" x="580" y="198" width="7.5" height="14" rx="1.5" fill="#ec4899"/>
+    <rect class="cursor" x="586" y="198" width="7.5" height="14" rx="1.5" fill="#ec4899"/>
 
     <!-- Bio -->
     <text x="72" y="236" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.5" fill="#94a3b8" font-weight="400">An IT Engineer fueled by caffeine who traded peace of mind for a</text>

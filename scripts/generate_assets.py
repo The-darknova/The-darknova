@@ -618,7 +618,7 @@ def render_hero(metrics: dict[str, Any], theme_name: str) -> str:
     <!-- Terminal Prompt Line -->
     <text x="74" y="210" font-family="{FONT_MONO}" font-size="12.5" fill="{t['cyan']}">$&gt;</text>
     <text x="96" y="210" font-family="{FONT_MONO}" font-size="12.5" fill="{t['text_dim']}">telemetry.sync --scope=public --mode=autonomous --status=nominal</text>
-    <rect class="cursor" x="580" y="198" width="7.5" height="14" rx="1.5" fill="{t['magenta']}"/>
+    <rect class="cursor" x="586" y="198" width="7.5" height="14" rx="1.5" fill="{t['magenta']}"/>
 
     <!-- Bio -->
     {bio_svg}
@@ -947,38 +947,160 @@ def render_footer(theme_name: str) -> str:
 """
 
 
-def render_snake_fallback(metrics: dict[str, Any], theme_name: str) -> str:
-    """Clean animated contribution grid used until Platane/snk generates the snake SVGs."""
+def render_contribution_snake(metrics: dict[str, Any], theme_name: str) -> str:
+    """Render a native, zero-dependency Darknova-framed animated contribution snake SVG."""
     t = THEMES[theme_name]
+    is_dark = theme_name == "dark"
     weeks = metrics["all_weeks"][-52:] if metrics["all_weeks"] else []
+    cols = max(len(weeks), 1)
+    rows = 7
     palette = (
         ["#161b22", "#3b0764", "#6d28d9", "#a855f7", "#ec4899"]
-        if theme_name == "dark"
+        if is_dark
         else ["#ebedf0", "#ddd6fe", "#a78bfa", "#7c3aed", "#ec4899"]
     )
+    snake_colors = (
+        ["#22d3ee", "#06b6d4", "#38bdf8", "#818cf8", "#a855f7", "#c084fc"]
+        if is_dark
+        else ["#7c3aed", "#6d28d9", "#4f46e5", "#0284c7", "#0891b2", "#22d3ee"]
+    )
+
     cell = 15
     gap = 4
-    grid_w = len(weeks) * (cell + gap)
-    start_x = max(24, (1200 - grid_w) / 2)
-    start_y = 32
-    cells: list[str] = []
+    step = cell + gap
+    grid_w = cols * step - gap
+    start_x = (1200.0 - grid_w) / 2.0
+    start_y = 56.0
+    dur = 24.0
+    active_pct = 96.0
+    total_dist = float(rows * (cols - 1) + (rows - 1)) if cols > 1 else 1.0
+
+    # Serpentine glide keyframes across all 7 rows (14 vertices).
+    glide_stops: list[str] = []
+    for r in range(rows):
+        y = r * step
+        x_left = 0.0
+        x_right = (cols - 1) * step
+        if r % 2 == 0:
+            x0, x1 = x_left, x_right
+            d0 = r * (cols - 1) + r
+            d1 = d0 + (cols - 1)
+        else:
+            x0, x1 = x_right, x_left
+            d0 = r * (cols - 1) + r
+            d1 = d0 + (cols - 1)
+        p0 = (d0 / total_dist) * active_pct
+        p1 = (d1 / total_dist) * active_pct
+        glide_stops.append(f"{p0:.2f}% {{ transform: translate({x0:.1f}px, {y:.1f}px); opacity: 1; }}")
+        glide_stops.append(f"{p1:.2f}% {{ transform: translate({x1:.1f}px, {y:.1f}px); opacity: 1; }}")
+    glide_stops.append(f"98% {{ transform: translate({(cols - 1) * step if (rows - 1) % 2 == 0 else 0:.1f}px, {(rows - 1) * step:.1f}px); opacity: 0; }}")
+    glide_stops.append("99.9% { transform: translate(0px, 0px); opacity: 0; }")
+    glide_stops.append("100% { transform: translate(0px, 0px); opacity: 1; }")
+
+    # Bucketed eat animations (56 buckets) so CSS stays compact and crisp.
+    num_buckets = 56
+    bucket_css: list[str] = []
+    for b in range(num_buckets):
+        p_start = (b / num_buckets) * active_pct
+        p_drop = min(active_pct - 0.1, p_start + 0.65)
+        bucket_css.append(
+            f"@keyframes eat-{b} {{"
+            f" 0%, {p_start:.2f}% {{ opacity: 1; }}"
+            f" {p_drop:.2f}%, {active_pct:.2f}% {{ opacity: 0.14; }}"
+            f" 99.5%, 100% {{ opacity: 1; }}"
+            f" }}"
+            f" .eat-{b} {{ animation: eat-{b} {dur:.0f}s linear infinite; }}"
+        )
+
+    bg_cells: list[str] = []
+    active_cells: list[str] = []
     for w_idx, w in enumerate(weeks):
         days = w.get("contributionDays") or []
-        for d_idx, d in enumerate(days[:7]):
-            cnt = int(d.get("contributionCount") or 0)
-            lvl = 0 if cnt == 0 else (1 if cnt <= 2 else (2 if cnt <= 5 else (3 if cnt <= 10 else 4)))
-            cx = start_x + w_idx * (cell + gap)
-            cy = start_y + d_idx * (cell + gap)
-            cells.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="3.5" fill="{palette[lvl]}"/>')
+        for d_idx in range(min(rows, len(days))):
+            cnt = int(days[d_idx].get("contributionCount") or 0)
+            cx = start_x + w_idx * step
+            cy = start_y + d_idx * step
+            bg_cells.append(f'<rect x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="3.5" fill="{palette[0]}"/>')
+            if cnt > 0:
+                lvl = 1 if cnt <= 2 else (2 if cnt <= 5 else (3 if cnt <= 10 else 4))
+                if d_idx % 2 == 0:
+                    dist = d_idx * (cols - 1) + d_idx + w_idx
+                else:
+                    dist = d_idx * (cols - 1) + d_idx + (cols - 1 - w_idx)
+                pct = (dist / total_dist) * active_pct
+                bucket = min(num_buckets - 1, max(0, int((pct / active_pct) * num_buckets)))
+                active_cells.append(
+                    f'<rect class="eat-{bucket}" x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="3.5" fill="{palette[lvl]}"/>'
+                )
 
-    scan_end = start_x + grid_w
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="200" viewBox="0 0 1200 200" role="img" aria-label="Contribution Matrix">
-  <rect x="0.75" y="0.75" width="1198.5" height="198.5" rx="16" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.5"/>
-  {"".join(cells)}
-  <rect x="{start_x:.1f}" y="{start_y - 4}" width="26" height="{7 * (cell + gap) + 4}" rx="6" fill="{t['cyan']}" opacity="0.16">
-    <animate attributeName="x" values="{start_x:.1f};{scan_end:.1f};{start_x:.1f}" dur="7.5s" repeatCount="indefinite"/>
-  </rect>
-  <text x="600" y="182" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" fill="{t['text_dim']}">CONTRIBUTION MATRIX  &#8226;  SNAKE ANIMATION GENERATED BY GITHUB ACTIONS</text>
+    # 6 tapering neon snake segments rendered relative to grid origin (start_x, start_y).
+    snake_parts: list[str] = []
+    for idx in range(5, -1, -1):
+        delay = -idx * 0.07
+        pad = idx * 0.8
+        seg_size = cell - pad * 2
+        op = max(0.38, 1.0 - idx * 0.12)
+        stroke = f' stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"' if idx == 0 else ""
+        snake_parts.append(
+            f'<rect class="snake-seg" x="{pad:.1f}" y="{pad:.1f}" width="{seg_size:.1f}" height="{seg_size:.1f}" rx="4" '
+            f'fill="{snake_colors[idx]}" opacity="{op:.2f}"{stroke} style="animation-delay:{delay:.2f}s"/>'
+        )
+    # Subtle glowing halo on the snake head (index 0).
+    snake_parts.append(
+        f'<rect class="snake-seg" x="-2.5" y="-2.5" width="{cell + 5}" height="{cell + 5}" rx="5.5" '
+        f'fill="none" stroke="{snake_colors[0]}" stroke-width="1.6" opacity="0.55" style="animation-delay:0s"/>'
+    )
+
+    # Legend swatches ("Less ... More").
+    legend_swatches: list[str] = []
+    leg_start_x = 1044
+    for i, col in enumerate(palette):
+        legend_swatches.append(
+            f'<rect x="{leg_start_x + i * 16}" y="198" width="11" height="11" rx="2.5" fill="{col}" stroke="{t["border"]}" stroke-width="0.6"/>'
+        )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="226" viewBox="0 0 1200 226" role="img" aria-label="Animated Contribution Snake">
+  <style>
+    @keyframes snakeGlide {{
+      {" ".join(glide_stops)}
+    }}
+    @keyframes snakePulse {{
+      0%, 100% {{ opacity: 1; }}
+      50% {{ opacity: 0.45; }}
+    }}
+    .snake-seg {{
+      animation: snakeGlide {dur:.0f}s linear infinite;
+      will-change: transform, opacity;
+    }}
+    .snake-dot {{
+      animation: snakePulse 2.2s ease-in-out infinite;
+    }}
+    {" ".join(bucket_css)}
+  </style>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="224.5" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.5"/>
+
+  <!-- Section Header -->
+  <circle class="snake-dot" cx="48" cy="32" r="4.5" fill="{t['magenta']}"/>
+  <text x="62" y="37" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="{t['text']}">CONTRIBUTION SNAKE</text>
+  <text x="1160" y="37" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="{t['text_dim']}">{metrics['total_contributions']:,} CONTRIBUTIONS  &#8226;  {cols} WEEKS</text>
+
+  <!-- Base Empty Grid -->
+  <g>{"".join(bg_cells)}</g>
+
+  <!-- Active Contribution Cells (eaten as snake passes) -->
+  <g>{"".join(active_cells)}</g>
+
+  <!-- Neon Snake -->
+  <g transform="translate({start_x:.1f}, {start_y:.1f})">
+    {"".join(snake_parts)}
+  </g>
+
+  <!-- Footer Status & Legend -->
+  <text x="40" y="207" font-family="{FONT_MONO}" font-size="10.4" letter-spacing="0.7" fill="{t['text_dim']}">REAL GITHUB CONTRIBUTION GRAPH  &#8226;  LIVE-SYNCED VIA GITHUB ACTIONS</text>
+  <text x="1036" y="207" text-anchor="end" font-family="{FONT_MONO}" font-size="10.4" fill="{t['text_dim']}">Less</text>
+  {"".join(legend_swatches)}
+  <text x="1129" y="207" font-family="{FONT_MONO}" font-size="10.4" fill="{t['text_dim']}">More</text>
 </svg>
 """
 
@@ -1007,10 +1129,7 @@ def main() -> int:
                 render_project_card(project, repo_data, theme_name),
             )
 
-        # Only generate fallback snake if Platane/snk hasn't generated one yet.
-        snake_path = OUT_DIR / f"snake-{theme_name}.svg"
-        if not snake_path.exists():
-            write_svg(snake_path, render_snake_fallback(metrics, theme_name))
+        write_svg(OUT_DIR / f"snake-{theme_name}.svg", render_contribution_snake(metrics, theme_name))
 
     print(
         f"Generated profile SVGs for @{metrics['login']}: "

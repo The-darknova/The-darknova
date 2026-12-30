@@ -24,13 +24,14 @@ This repository renders the GitHub profile page for `@The-darknova` using zero-d
      - `telemetry-{dark,light}.svg`: KPI pods, 16-week contribution velocity sparkline, and top languages bar.
      - `project-<slug>-{dark,light}.svg`: 6 clickable flagship mission cards with live stars, forks, language, and last push date.
      - `stack-{dark,light}.svg`: 4-pillar engineering stack matrix.
+     - `snake-{dark,light}.svg`: Native zero-dependency animated contribution snake matching the Darknova palette.
      - `divider-{dark,light}.svg`: Flowing aurora section dividers.
      - `footer-{dark,light}.svg`: Dual-wave animated closing footer.
    - Uses pure SVG and CSS `@keyframes` (no `<script>`, no `<foreignObject>`) so GitHub renders animations reliably.
 
-2. **Contribution Snake (`.github/workflows/update-profile.yml`)**:
+2. **Automated Sync Workflow (`.github/workflows/update-profile.yml`)**:
    - Runs every 12 hours (`0 */12 * * *`), on manual dispatch, or when `scripts/**` or the workflow file changes.
-   - Uses `Platane/snk/svg-only@v3` to generate `snake-dark.svg` and `snake-light.svg` in the Darknova palette.
+   - Executes `python3 scripts/generate_assets.py` with zero third-party Docker action dependencies.
    - Commits `assets/generated/` only when content changes, with `[skip ci]` to prevent loops.
 
 ## Customization
