@@ -1,40 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="580" height="170" viewBox="0 0 580 170" role="img" aria-label="Portly">
-  <defs>
-    <linearGradient id="proj-bar-portly-dark" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#f59e0b"/>
-      <stop offset="100%" stop-color="#818cf8"/>
-    </linearGradient>
-    <radialGradient id="proj-glow-portly-dark" cx="92%" cy="10%" r="48%">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.15"/>
-      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-  <rect x="0.75" y="0.75" width="578.5" height="168.5" rx="16" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-  <rect x="0.75" y="0.75" width="578.5" height="168.5" rx="16" fill="url(#proj-glow-portly-dark)"/>
-  <rect x="26" y="0.75" width="84" height="3.5" rx="1.75" fill="url(#proj-bar-portly-dark)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="586" height="156" viewBox="0 0 586 156" role="img" aria-label="Portly">
+  <rect x="0.5" y="0.5" width="585" height="155" rx="12" fill="#11161f" stroke="#232c3b" stroke-width="1"/>
 
-  <!-- Tag Pill -->
-  <rect x="26" y="22" width="128" height="24" rx="12" fill="#0b1120" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1"/>
-  <text x="90.0" y="38" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" font-weight="700" letter-spacing="0.7" fill="#f59e0b">SYSTEMS / GUI</text>
+  <!-- Row 1: Title + understated monospace domain label -->
+  <text x="26" y="37" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.3" fill="#eef2f6">Portly</text>
+  <text x="560" y="36" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10" font-weight="600" letter-spacing="0.8" fill="#58a6ff">SYSTEMS / GUI  <tspan fill="#5e6a7a">&#8599;</tspan></text>
 
-  <!-- Repo Link Hint -->
-  <text x="554" y="38" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#64748b">Dec 2026  &#8599;</text>
+  <!-- Row 2: Description -->
+  <text x="26" y="66" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#8b949e">Cross-platform port and process manager with</text>
+  <text x="26" y="86" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" fill="#8b949e">unified CLI and Tauri v2 desktop interface.</text>
 
-  <!-- Title -->
-  <text x="26" y="70" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.4" fill="#f1f5f9">Portly</text>
+  <!-- Subtle Hairline -->
+  <line x1="26" y1="110" x2="560" y2="110" stroke="#1f2836" stroke-width="1"/>
 
-  <!-- Description -->
-  <text x="26" y="94" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Cross-platform port and process manager with</text>
-  <text x="26" y="115" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#94a3b8">unified CLI and Tauri v2 desktop interface.</text>
+  <!-- Row 3: Metadata -->
+  <circle cx="30" cy="130" r="4" fill="#c27848"/>
+  <text x="41" y="134" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#eef2f6">Rust</text>
 
-  <!-- Divider -->
-  <line x1="26" y1="128" x2="554" y2="128" stroke="#1e293b" stroke-width="1"/>
-
-  <!-- Bottom Meta -->
-  <circle cx="32" cy="147" r="5" fill="#f59e0b"/>
-  <text x="44" y="151" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="600" fill="#f1f5f9">Rust</text>
-
-  <text x="165" y="151" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#94a3b8">&#9733; 2</text>
-  <text x="235" y="151" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#94a3b8">&#9906; 0</text>
-  <text x="554" y="151" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" fill="#64748b">The-darknova/portly</text>
+  <text x="148" y="134" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.2" fill="#8b949e">&#9733; 2</text>
+  <text x="206" y="134" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.2" fill="#8b949e">&#9906; 0</text>
+  <text x="560" y="134" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.6" fill="#5e6a7a">The-darknova/portly  &#183;  Dec 2026</text>
 </svg>
