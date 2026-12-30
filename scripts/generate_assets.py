@@ -1070,7 +1070,7 @@ def render_footer(theme_name: str, chibi_uri: str) -> str:
 
     <!-- Centered Sign-off Typography -->
     <text x="560" y="64" text-anchor="middle" font-family="{FONT_MONO}" font-size="12.5" font-weight="600" letter-spacing="0.6" fill="{t['text']}">Engineered with caffeine, curiosity &amp; systems discipline  &#8226;  Live-synced via GitHub Actions</text>
-    <text x="560" y="114" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" letter-spacing="0.9" fill="{t['text_muted']}">@The-darknova  &#8226;  CLOUD  &#8226;  SYSTEMS  &#8226;  CYBERSECURITY</text>
+    <text x="560" y="114" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" letter-spacing="0.9" fill="{t['text_muted']}">thedarknova.dev  &#8226;  @The-darknova  &#8226;  CLOUD  &#8226;  SYSTEMS  &#8226;  CYBERSECURITY</text>
   </g>
   <rect x="0.75" y="0.75" width="1198.5" height="152.5" rx="18" fill="none" stroke="{t['border']}" stroke-width="1.5"/>
 </svg>

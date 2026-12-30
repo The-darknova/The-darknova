@@ -8,10 +8,10 @@
 
 <br />
 
-<a href="https://github.com/The-darknova?tab=repositories"><img alt="Repositories" src="https://img.shields.io/badge/Repos-Explore-38bdf8?style=for-the-badge&logo=github&logoColor=white&labelColor=0b1120" /></a>
-<a href="https://www.linkedin.com/in/daniel-adjiwanou/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-2dd4bf?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0b1120" /></a>
-<a href="https://github.com/The-darknova/aegis-fleetscope"><img alt="Focus Cloud Security" src="https://img.shields.io/badge/Focus-Cloud%20Sec-818cf8?style=for-the-badge&logo=shield&logoColor=white&labelColor=0b1120" /></a>
-<a href="https://github.com/The-darknova/vesper"><img alt="Agentic Engineering" src="https://img.shields.io/badge/Building-AI%20Agents-f59e0b?style=for-the-badge&logo=dependabot&logoColor=white&labelColor=0b1120" /></a>
+<a href="https://thedarknova.dev/"><img alt="Website" src="https://img.shields.io/badge/Website-thedarknova.dev-38bdf8?style=for-the-badge&logo=safari&logoColor=white&labelColor=0b1120" /></a>
+<a href="https://x.com/The_darknova"><img alt="X" src="https://img.shields.io/badge/X-@The__darknova-2dd4bf?style=for-the-badge&logo=x&logoColor=white&labelColor=0b1120" /></a>
+<a href="https://www.linkedin.com/in/daniel-adjiwanou/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-818cf8?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0b1120" /></a>
+<a href="https://github.com/The-darknova?tab=repositories"><img alt="Repositories" src="https://img.shields.io/badge/Repos-Explore-f59e0b?style=for-the-badge&logo=github&logoColor=white&labelColor=0b1120" /></a>
 
 <br /><br />
 
