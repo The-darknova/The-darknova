@@ -8,10 +8,10 @@
 
 <br />
 
-<a href="https://github.com/The-darknova?tab=repositories"><img alt="Repositories" src="https://img.shields.io/badge/Repos-Explore-22d3ee?style=for-the-badge&logo=github&logoColor=white&labelColor=0d1117" /></a>
-<a href="https://www.linkedin.com/in/daniel-adjiwanou/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-a855f7?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0d1117" /></a>
-<a href="https://github.com/The-darknova/aegis-fleetscope"><img alt="Focus Cloud Security" src="https://img.shields.io/badge/Focus-Cloud%20Sec-ec4899?style=for-the-badge&logo=shield&logoColor=white&labelColor=0d1117" /></a>
-<a href="https://github.com/The-darknova/vesper"><img alt="Agentic Engineering" src="https://img.shields.io/badge/Building-AI%20Agents-10b981?style=for-the-badge&logo=dependabot&logoColor=white&labelColor=0d1117" /></a>
+<a href="https://github.com/The-darknova?tab=repositories"><img alt="Repositories" src="https://img.shields.io/badge/Repos-Explore-38bdf8?style=for-the-badge&logo=github&logoColor=white&labelColor=0b1120" /></a>
+<a href="https://www.linkedin.com/in/daniel-adjiwanou/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-Connect-2dd4bf?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=0b1120" /></a>
+<a href="https://github.com/The-darknova/aegis-fleetscope"><img alt="Focus Cloud Security" src="https://img.shields.io/badge/Focus-Cloud%20Sec-818cf8?style=for-the-badge&logo=shield&logoColor=white&labelColor=0b1120" /></a>
+<a href="https://github.com/The-darknova/vesper"><img alt="Agentic Engineering" src="https://img.shields.io/badge/Building-AI%20Agents-f59e0b?style=for-the-badge&logo=dependabot&logoColor=white&labelColor=0b1120" /></a>
 
 <br /><br />
 
@@ -19,6 +19,14 @@
   <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/divider-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="./assets/generated/divider-light.svg" />
   <img alt="" src="./assets/generated/divider-dark.svg" width="100%" />
+</picture>
+
+<br /><br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/generated/dossier-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/generated/dossier-light.svg" />
+  <img alt="Operator Dossier - The Grimoire" src="./assets/generated/dossier-dark.svg" width="100%" />
 </picture>
 
 <br /><br />

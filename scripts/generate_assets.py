@@ -3,14 +3,15 @@
 
 Uses only the Python standard library. Authenticates via GITHUB_TOKEN or
 `gh auth token` and queries strictly PUBLIC non-fork repositories.
+Palette: "Darknova Glacier & Arcane Obsidian" harmonized with bespoke avatars.
 """
 
 from __future__ import annotations
 
+import base64
 import datetime as dt
 import html
 import json
-import math
 import os
 import pathlib
 import subprocess
@@ -22,6 +23,7 @@ from typing import Any
 LOGIN = os.environ.get("GITHUB_USER", "The-darknova")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "assets" / "generated"
+AVATAR_DIR = ROOT / "assets" / "avatars"
 
 GRAPHQL_URL = "https://api.github.com/graphql"
 
@@ -30,26 +32,24 @@ FONT_MONO = "'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberat
 
 THEMES: dict[str, dict[str, str]] = {
     "dark": {
-        "bg": "#070913",
-        "bg_alt": "#0b1021",
-        "card": "#0d1326",
-        "card_soft": "#111936",
+        "bg": "#080c14",
+        "bg_alt": "#0d1422",
+        "card": "#0f172a",
+        "card_soft": "#131d33",
         "border": "#1e293b",
         "border_glow": "#334155",
         "text": "#f1f5f9",
         "text_muted": "#94a3b8",
         "text_dim": "#64748b",
-        "cyan": "#22d3ee",
-        "violet": "#a855f7",
-        "magenta": "#ec4899",
-        "emerald": "#10b981",
+        "cyan": "#38bdf8",
+        "teal": "#2dd4bf",
+        "indigo": "#818cf8",
         "amber": "#f59e0b",
-        "indigo": "#6366f1",
-        "pill_bg": "#111827",
-        "pill_border": "#26334d",
-        "grid_dot": "#1e293b",
-        "track": "#172038",
-        "shadow_opacity": "0.45",
+        "emerald": "#10b981",
+        "pill_bg": "#0b1120",
+        "pill_border": "#263650",
+        "grid_dot": "#24344d",
+        "track": "#172236",
         "badge_text": "#e2e8f0",
     },
     "light": {
@@ -62,38 +62,36 @@ THEMES: dict[str, dict[str, str]] = {
         "text": "#0f172a",
         "text_muted": "#475569",
         "text_dim": "#64748b",
-        "cyan": "#0891b2",
-        "violet": "#6d28d9",
-        "magenta": "#db2777",
-        "emerald": "#059669",
-        "amber": "#d97706",
+        "cyan": "#0284c7",
+        "teal": "#0d9488",
         "indigo": "#4f46e5",
+        "amber": "#d97706",
+        "emerald": "#059669",
         "pill_bg": "#f1f5f9",
         "pill_border": "#cbd5e1",
         "grid_dot": "#cbd5e1",
         "track": "#e2e8f0",
-        "shadow_opacity": "0.10",
         "badge_text": "#1e293b",
     },
 }
 
 LANG_COLORS: dict[str, str] = {
-    "Rust": "#f97316",
-    "Go": "#06b6d4",
-    "TypeScript": "#3b82f6",
-    "Python": "#eab308",
-    "Shell": "#10b981",
+    "Rust": "#f59e0b",
+    "Go": "#38bdf8",
+    "TypeScript": "#60a5fa",
+    "Python": "#fbbf24",
+    "Shell": "#2dd4bf",
     "JavaScript": "#facc15",
-    "QML": "#a855f7",
-    "PowerShell": "#38bdf8",
-    "Nix": "#7c3aed",
-    "HTML": "#f43f5e",
-    "CSS": "#ec4899",
+    "QML": "#818cf8",
+    "PowerShell": "#0ea5e9",
+    "Nix": "#6366f1",
+    "HTML": "#f97316",
+    "CSS": "#38bdf8",
     "Java": "#ea580c",
-    "PHP": "#8b5cf6",
+    "PHP": "#818cf8",
     "C": "#94a3b8",
-    "C++": "#ec4899",
-    "Dockerfile": "#0ea5e9",
+    "C++": "#2dd4bf",
+    "Dockerfile": "#0284c7",
 }
 
 FEATURED_PROJECTS: list[dict[str, Any]] = [
@@ -113,7 +111,7 @@ FEATURED_PROJECTS: list[dict[str, Any]] = [
         "slug": "vesper",
         "repo": "vesper",
         "tag": "MULTI-AGENT",
-        "accent": "violet",
+        "accent": "indigo",
         "fallback_lang": "TypeScript",
         "title": "Vesper",
         "lines": [
@@ -125,7 +123,7 @@ FEATURED_PROJECTS: list[dict[str, Any]] = [
         "slug": "agent-cortex",
         "repo": "agent-cortex",
         "tag": "AI INFRA",
-        "accent": "magenta",
+        "accent": "teal",
         "fallback_lang": "Go",
         "title": "Agent Cortex",
         "lines": [
@@ -137,7 +135,7 @@ FEATURED_PROJECTS: list[dict[str, Any]] = [
         "slug": "portly",
         "repo": "portly",
         "tag": "SYSTEMS / GUI",
-        "accent": "emerald",
+        "accent": "amber",
         "fallback_lang": "Rust",
         "title": "Portly",
         "lines": [
@@ -149,7 +147,7 @@ FEATURED_PROJECTS: list[dict[str, Any]] = [
         "slug": "tcc-ipnet",
         "repo": "tcc-ipnet",
         "tag": "SOC & K8S LAB",
-        "accent": "indigo",
+        "accent": "emerald",
         "fallback_lang": "Go",
         "title": "TCC IPNet",
         "lines": [
@@ -189,7 +187,7 @@ STACK_PILLARS: list[dict[str, Any]] = [
     },
     {
         "title": "CYBERSECURITY & SOC",
-        "accent": "magenta",
+        "accent": "teal",
         "items": [
             "Wazuh SIEM",
             "Kyverno",
@@ -203,7 +201,7 @@ STACK_PILLARS: list[dict[str, Any]] = [
     },
     {
         "title": "SYSTEMS & LANGUAGES",
-        "accent": "violet",
+        "accent": "indigo",
         "items": [
             "Rust",
             "Go",
@@ -217,7 +215,7 @@ STACK_PILLARS: list[dict[str, Any]] = [
     },
     {
         "title": "AGENTIC & FULL-STACK",
-        "accent": "emerald",
+        "accent": "amber",
         "items": [
             "Multi-Agent Ops",
             "MCP",
@@ -228,6 +226,29 @@ STACK_PILLARS: list[dict[str, Any]] = [
             "SQLite",
             "Bun / Vite",
         ],
+    },
+]
+
+DOSSIER_ROWS: list[dict[str, str]] = [
+    {
+        "tag": "ARCH",
+        "accent": "cyan",
+        "text": "Building cloud-native security & multi-agent orchestration platforms (aegis-fleetscope, vesper, agent-cortex).",
+    },
+    {
+        "tag": "DEFENSE",
+        "accent": "teal",
+        "text": "SOC automation, Wazuh SIEM rulesets, Kyverno policies, CIS hardening & forensics (tcc-ipnet).",
+    },
+    {
+        "tag": "SYSTEMS",
+        "accent": "indigo",
+        "text": "Rust, Go, Arch/Nix Linux engineering, Kubernetes, KVM/libvirt & Tauri v2 tools (portly, nova-arch).",
+    },
+    {
+        "tag": "FUEL",
+        "accent": "amber",
+        "text": "Espresso-driven engineering - trading peace of mind for resilient, clean infrastructure.",
     },
 ]
 
@@ -305,6 +326,14 @@ def get_token() -> str:
     raise RuntimeError("No GitHub token found. Set GITHUB_TOKEN or authenticate with `gh auth login`.")
 
 
+def load_avatar_data_uri(filename: str) -> str:
+    path = AVATAR_DIR / filename
+    if not path.is_file():
+        raise FileNotFoundError(f"Missing avatar asset: {path}")
+    encoded = base64.b64encode(path.read_bytes()).decode("ascii")
+    return f"data:image/png;base64,{encoded}"
+
+
 def fetch_github_data(token: str, login: str) -> dict[str, Any]:
     payload = json.dumps({"query": GRAPHQL_QUERY, "variables": {"login": login}}).encode("utf-8")
     req = urllib.request.Request(
@@ -313,7 +342,7 @@ def fetch_github_data(token: str, login: str) -> dict[str, Any]:
         headers={
             "Authorization": f"bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "the-darknova-profile-generator/1.0",
+            "User-Agent": "the-darknova-profile-generator/2.0",
         },
         method="POST",
     )
@@ -351,7 +380,6 @@ def compute_streaks(days: list[dict[str, Any]]) -> tuple[int, int]:
 
     current = 0
     idx = len(days) - 1
-    # Allow today to be 0 if yesterday has activity (in-progress day).
     if idx >= 0 and days[idx]["contributionCount"] == 0:
         idx -= 1
     while idx >= 0 and days[idx]["contributionCount"] > 0:
@@ -379,7 +407,6 @@ def aggregate_metrics(user: dict[str, Any]) -> dict[str, Any]:
     total_forks = sum(int(r.get("forkCount") or 0) for r in repo_list)
     public_repo_count = int(repos_node.get("totalCount") or len(repo_list))
 
-    # Aggregate language bytes across public non-fork non-archived repositories.
     lang_bytes: dict[str, int] = {}
     lang_colors: dict[str, str] = {}
     for repo in repo_list:
@@ -457,29 +484,28 @@ def wrap_bio(bio: str, max_chars: int = 62) -> list[str]:
     return lines[:2]
 
 
-def render_hero(metrics: dict[str, Any], theme_name: str) -> str:
+def render_hero(metrics: dict[str, Any], theme_name: str, bust_uri: str) -> str:
     t = THEMES[theme_name]
     is_dark = theme_name == "dark"
     bio_lines = wrap_bio(metrics["bio"], 64)
     bio_svg = "\n    ".join(
-        f'<text x="72" y="{236 + i * 24}" font-family="{FONT_SANS}" font-size="15.5" fill="{t["text_muted"]}" font-weight="400">{esc(line)}</text>'
+        f'<text x="72" y="{252 + i * 24}" font-family="{FONT_SANS}" font-size="15.5" fill="{t["text_muted"]}" font-weight="400">{esc(line)}</text>'
         for i, line in enumerate(bio_lines)
     )
 
-    # Subtle drifting starfield particles (pure SVG + CSS animations).
     stars = [
         (84, 52, 1.4, "0s", "4.2s", t["cyan"]),
-        (210, 38, 1.1, "1.1s", "5.1s", t["violet"]),
-        (430, 56, 1.3, "0.6s", "3.9s", t["magenta"]),
+        (210, 38, 1.1, "1.1s", "5.1s", t["indigo"]),
+        (430, 56, 1.3, "0.6s", "3.9s", t["teal"]),
         (615, 42, 1.2, "2.0s", "4.8s", t["cyan"]),
-        (745, 78, 1.5, "0.4s", "4.4s", t["violet"]),
-        (830, 290, 1.2, "1.5s", "5.0s", t["magenta"]),
-        (540, 298, 1.1, "0.8s", "4.6s", t["cyan"]),
-        (165, 292, 1.3, "1.9s", "5.4s", t["emerald"]),
+        (745, 78, 1.5, "0.4s", "4.4s", t["amber"]),
+        (790, 290, 1.2, "1.5s", "5.0s", t["teal"]),
+        (540, 314, 1.1, "0.8s", "4.6s", t["cyan"]),
+        (165, 306, 1.3, "1.9s", "5.4s", t["emerald"]),
         (1135, 62, 1.6, "0.3s", "4.1s", t["cyan"]),
-        (1152, 268, 1.4, "1.4s", "4.9s", t["magenta"]),
-        (890, 48, 1.2, "2.3s", "4.5s", t["emerald"]),
-        (1060, 286, 1.3, "0.9s", "5.2s", t["violet"]),
+        (1152, 268, 1.4, "1.4s", "4.9s", t["amber"]),
+        (840, 48, 1.2, "2.3s", "4.5s", t["teal"]),
+        (1085, 118, 1.3, "0.9s", "5.2s", t["indigo"]),
     ]
     star_opacity = "0.85" if is_dark else "0.50"
     star_svg = "\n    ".join(
@@ -489,45 +515,44 @@ def render_hero(metrics: dict[str, Any], theme_name: str) -> str:
         for x, y, r, delay, dur, col in stars
     )
 
-    # Orbital supernova motif centered on the right.
-    cx, cy = 975, 168
-    glow_op = "0.42" if is_dark else "0.22"
-    grid_op = "0.22" if is_dark else "0.35"
+    cx, cy = 965, 188
+    glow_op = "0.40" if is_dark else "0.22"
+    grid_op = "0.24" if is_dark else "0.36"
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Thedarknova Hero Banner">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Thedarknova Hero Banner">
   <defs>
-    <linearGradient id="bg-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="hero-bg-{theme_name}" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="{t['bg']}"/>
       <stop offset="52%" stop-color="{t['bg_alt']}"/>
       <stop offset="100%" stop-color="{t['bg']}"/>
     </linearGradient>
-    <linearGradient id="title-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="hero-title-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{t['cyan']}"/>
-      <stop offset="48%" stop-color="{t['violet']}"/>
-      <stop offset="100%" stop-color="{t['magenta']}"/>
+      <stop offset="50%" stop-color="{t['teal']}"/>
+      <stop offset="100%" stop-color="{t['indigo']}"/>
     </linearGradient>
-    <linearGradient id="aurora-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="hero-aurora-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="0"/>
-      <stop offset="28%" stop-color="{t['cyan']}" stop-opacity="0.75"/>
-      <stop offset="55%" stop-color="{t['violet']}" stop-opacity="0.85"/>
-      <stop offset="82%" stop-color="{t['magenta']}" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="{t['magenta']}" stop-opacity="0"/>
+      <stop offset="28%" stop-color="{t['cyan']}" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="{t['teal']}" stop-opacity="0.82"/>
+      <stop offset="82%" stop-color="{t['indigo']}" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="{t['indigo']}" stop-opacity="0"/>
     </linearGradient>
-    <radialGradient id="nova-glow-{theme_name}" cx="50%" cy="50%" r="50%">
+    <radialGradient id="hero-halo-{theme_name}" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="{glow_op}"/>
-      <stop offset="38%" stop-color="{t['violet']}" stop-opacity="{float(glow_op) * 0.72:.2f}"/>
-      <stop offset="72%" stop-color="{t['magenta']}" stop-opacity="{float(glow_op) * 0.25:.2f}"/>
+      <stop offset="42%" stop-color="{t['teal']}" stop-opacity="{float(glow_op) * 0.65:.2f}"/>
+      <stop offset="72%" stop-color="{t['indigo']}" stop-opacity="{float(glow_op) * 0.28:.2f}"/>
       <stop offset="100%" stop-color="{t['bg']}" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="left-glow-{theme_name}" cx="15%" cy="22%" r="48%">
-      <stop offset="0%" stop-color="{t['violet']}" stop-opacity="{float(glow_op) * 0.45:.2f}"/>
+    <radialGradient id="hero-left-{theme_name}" cx="15%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="{t['indigo']}" stop-opacity="{float(glow_op) * 0.42:.2f}"/>
       <stop offset="100%" stop-color="{t['bg']}" stop-opacity="0"/>
     </radialGradient>
-    <pattern id="dots-{theme_name}" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+    <pattern id="hero-dots-{theme_name}" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1" fill="{t['grid_dot']}" opacity="{grid_op}"/>
     </pattern>
     <clipPath id="hero-clip-{theme_name}">
-      <rect x="0" y="0" width="1200" height="340" rx="20"/>
+      <rect x="0" y="0" width="1200" height="360" rx="20"/>
     </clipPath>
   </defs>
   <style>
@@ -539,94 +564,174 @@ def render_hero(metrics: dict[str, Any], theme_name: str) -> str:
       from {{ transform: rotate(360deg); }}
       to {{ transform: rotate(0deg); }}
     }}
-    @keyframes pulseCore {{
-      0%, 100% {{ transform: scale(1); opacity: 0.92; }}
-      50% {{ transform: scale(1.12); opacity: 1; }}
-    }}
     @keyframes blinkCursor {{
       0%, 49% {{ opacity: 1; }}
       50%, 100% {{ opacity: 0; }}
     }}
     @keyframes driftRibbon {{
-      0%, 100% {{ transform: translateX(-18px); opacity: 0.55; }}
-      50% {{ transform: translateX(18px); opacity: 0.95; }}
+      0%, 100% {{ transform: translateX(-18px); opacity: 0.52; }}
+      50% {{ transform: translateX(18px); opacity: 0.92; }}
     }}
     @keyframes livePulse {{
       0%, 100% {{ opacity: 1; transform: scale(1); }}
       50% {{ opacity: 0.45; transform: scale(1.35); }}
     }}
-    .orbit-1 {{ transform-origin: {cx}px {cy}px; animation: spinCW 26s linear infinite; }}
-    .orbit-2 {{ transform-origin: {cx}px {cy}px; animation: spinCCW 18s linear infinite; }}
-    .orbit-3 {{ transform-origin: {cx}px {cy}px; animation: spinCW 38s linear infinite; }}
-    .core {{ transform-origin: {cx}px {cy}px; animation: pulseCore 4.2s ease-in-out infinite; }}
+    .orbit-1 {{ transform-origin: {cx}px {cy}px; animation: spinCW 28s linear infinite; }}
+    .orbit-2 {{ transform-origin: {cx}px {cy}px; animation: spinCCW 20s linear infinite; }}
     .cursor {{ animation: blinkCursor 1.1s steps(1) infinite; }}
     .ribbon {{ animation: driftRibbon 8s ease-in-out infinite; }}
-    .live-dot {{ transform-origin: 90px 64px; animation: livePulse 2.4s ease-in-out infinite; }}
+    .live-dot {{ transform-origin: 90px 68px; animation: livePulse 2.4s ease-in-out infinite; }}
   </style>
 
   <g clip-path="url(#hero-clip-{theme_name})">
-    <rect width="1200" height="340" rx="20" fill="url(#bg-{theme_name})"/>
-    <rect width="1200" height="340" fill="url(#dots-{theme_name})"/>
-    <rect width="1200" height="340" fill="url(#left-glow-{theme_name})"/>
-    <circle cx="{cx}" cy="{cy}" r="185" fill="url(#nova-glow-{theme_name})"/>
+    <rect width="1200" height="360" rx="20" fill="url(#hero-bg-{theme_name})"/>
+    <rect width="1200" height="360" fill="url(#hero-dots-{theme_name})"/>
+    <rect width="1200" height="360" fill="url(#hero-left-{theme_name})"/>
+    <circle cx="{cx}" cy="{cy}" r="195" fill="url(#hero-halo-{theme_name})"/>
 
-    <!-- Flowing Aurora Ribbon -->
+    <!-- Flowing Glacier-Teal Aurora Ribbon -->
     <g class="ribbon">
-      <path d="M -40 288 Q 220 232 490 278 T 1040 250 T 1260 274 L 1260 350 L -40 350 Z" fill="url(#aurora-{theme_name})" opacity="0.10"/>
-      <path d="M -40 296 Q 280 250 560 290 T 1080 264 T 1260 284" fill="none" stroke="url(#aurora-{theme_name})" stroke-width="2" opacity="0.55"/>
+      <path d="M -40 304 Q 220 248 490 294 T 1040 264 T 1260 288 L 1260 370 L -40 370 Z" fill="url(#hero-aurora-{theme_name})" opacity="0.11"/>
+      <path d="M -40 312 Q 280 266 560 306 T 1080 278 T 1260 298" fill="none" stroke="url(#hero-aurora-{theme_name})" stroke-width="2" opacity="0.52"/>
     </g>
 
     <!-- Drifting Starfield -->
     {star_svg}
 
-    <!-- Orbital Supernova Motif -->
+    <!-- Orbital Rings Behind Character Portrait -->
     <g>
-      <circle cx="{cx}" cy="{cy}" r="126" fill="none" stroke="{t['border_glow']}" stroke-width="1" stroke-dasharray="3 7" opacity="0.65"/>
-      <g class="orbit-3">
-        <ellipse cx="{cx}" cy="{cy}" rx="122" ry="52" transform="rotate(-24 {cx} {cy})" fill="none" stroke="{t['cyan']}" stroke-width="1.4" opacity="0.52"/>
-        <circle cx="{cx + 111}" cy="{cy - 50}" r="4" fill="{t['cyan']}"/>
-        <circle cx="{cx - 111}" cy="{cy + 50}" r="3" fill="{t['magenta']}"/>
-      </g>
+      <circle cx="{cx}" cy="{cy}" r="144" fill="none" stroke="{t['border_glow']}" stroke-width="1" stroke-dasharray="3 8" opacity="0.65"/>
       <g class="orbit-1">
-        <ellipse cx="{cx}" cy="{cy}" rx="98" ry="42" transform="rotate(32 {cx} {cy})" fill="none" stroke="{t['violet']}" stroke-width="1.6" opacity="0.68"/>
-        <circle cx="{cx + 83}" cy="{cy + 52}" r="4.5" fill="{t['violet']}"/>
+        <ellipse cx="{cx}" cy="{cy}" rx="152" ry="68" transform="rotate(-22 {cx} {cy})" fill="none" stroke="{t['cyan']}" stroke-width="1.6" opacity="0.58"/>
+        <circle cx="{cx + 141}" cy="{cy - 58}" r="4.5" fill="{t['cyan']}"/>
+        <circle cx="{cx - 141}" cy="{cy + 58}" r="3.5" fill="{t['amber']}"/>
       </g>
       <g class="orbit-2">
-        <ellipse cx="{cx}" cy="{cy}" rx="68" ry="68" fill="none" stroke="{t['magenta']}" stroke-width="1.2" stroke-dasharray="14 8" opacity="0.55"/>
-        <circle cx="{cx}" cy="{cy - 68}" r="3.5" fill="{t['emerald']}"/>
-      </g>
-      <g class="core">
-        <circle cx="{cx}" cy="{cy}" r="30" fill="url(#title-{theme_name})" opacity="0.22"/>
-        <circle cx="{cx}" cy="{cy}" r="19" fill="{t['card']}" stroke="url(#title-{theme_name})" stroke-width="2.5"/>
-        <path d="M {cx} {cy - 11} L {cx + 3.2} {cy - 3.2} L {cx + 11} {cy} L {cx + 3.2} {cy + 3.2} L {cx} {cy + 11} L {cx - 3.2} {cy + 3.2} L {cx - 11} {cy} L {cx - 3.2} {cy - 3.2} Z" fill="url(#title-{theme_name})"/>
+        <ellipse cx="{cx}" cy="{cy}" rx="134" ry="56" transform="rotate(28 {cx} {cy})" fill="none" stroke="{t['indigo']}" stroke-width="1.4" opacity="0.55"/>
+        <circle cx="{cx + 118}" cy="{cy + 62}" r="4" fill="{t['teal']}"/>
       </g>
     </g>
 
+    <!-- Bespoke Character Bust Portrait (bottom-anchored & clipped cleanly) -->
+    <image href="{bust_uri}" x="802" y="36" width="326" height="324" preserveAspectRatio="xMidYMax meet"/>
+
     <!-- Status Pill -->
-    <rect x="72" y="48" width="234" height="32" rx="16" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1.2"/>
-    <circle class="live-dot" cx="90" cy="64" r="4.5" fill="{t['emerald']}"/>
-    <text x="104" y="68.5" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" letter-spacing="0.9" fill="{t['emerald']}">ONLINE</text>
-    <text x="158" y="68.5" font-family="{FONT_MONO}" font-size="11.5" fill="{t['text_dim']}">|</text>
-    <text x="172" y="68.5" font-family="{FONT_MONO}" font-size="11.5" font-weight="500" letter-spacing="0.5" fill="{t['text_muted']}">@The-darknova</text>
+    <rect x="72" y="52" width="234" height="32" rx="16" fill="{t['pill_bg']}" stroke="{t['pill_border']}" stroke-width="1.2"/>
+    <circle class="live-dot" cx="90" cy="68" r="4.5" fill="{t['emerald']}"/>
+    <text x="104" y="72.5" font-family="{FONT_MONO}" font-size="11.5" font-weight="600" letter-spacing="0.9" fill="{t['emerald']}">ONLINE</text>
+    <text x="158" y="72.5" font-family="{FONT_MONO}" font-size="11.5" fill="{t['text_dim']}">|</text>
+    <text x="172" y="72.5" font-family="{FONT_MONO}" font-size="11.5" font-weight="500" letter-spacing="0.5" fill="{t['text_muted']}">@The-darknova</text>
 
     <!-- Main Title -->
-    <text x="72" y="148" font-family="{FONT_SANS}" font-size="60" font-weight="800" letter-spacing="-1.6" fill="url(#title-{theme_name})">{esc(metrics['name'])}</text>
+    <text x="72" y="158" font-family="{FONT_SANS}" font-size="60" font-weight="800" letter-spacing="-1.6" fill="url(#hero-title-{theme_name})">{esc(metrics['name'])}</text>
 
     <!-- Subtitle -->
-    <text x="74" y="182" font-family="{FONT_MONO}" font-size="14.5" font-weight="600" letter-spacing="0.8" fill="{t['text']}">Cloud  <tspan fill="{t['cyan']}">&#8226;</tspan>  Systems  <tspan fill="{t['violet']}">&#8226;</tspan>  Cybersecurity  <tspan fill="{t['magenta']}">&#8226;</tspan>  Agentic Engineering</text>
+    <text x="74" y="194" font-family="{FONT_MONO}" font-size="14.5" font-weight="600" letter-spacing="0.8" fill="{t['text']}">Cloud  <tspan fill="{t['cyan']}">&#8226;</tspan>  Systems  <tspan fill="{t['teal']}">&#8226;</tspan>  Cybersecurity  <tspan fill="{t['amber']}">&#8226;</tspan>  Agentic Engineering</text>
 
     <!-- Terminal Prompt Line -->
-    <text x="74" y="210" font-family="{FONT_MONO}" font-size="12.5" fill="{t['cyan']}">$&gt;</text>
-    <text x="96" y="210" font-family="{FONT_MONO}" font-size="12.5" fill="{t['text_dim']}">telemetry.sync --scope=public --mode=autonomous --status=nominal</text>
-    <rect class="cursor" x="586" y="198" width="7.5" height="14" rx="1.5" fill="{t['magenta']}"/>
+    <text x="74" y="224" font-family="{FONT_MONO}" font-size="12.5" fill="{t['cyan']}">$&gt;</text>
+    <text x="96" y="224" font-family="{FONT_MONO}" font-size="12.5" fill="{t['text_dim']}">telemetry.sync --scope=public --mode=autonomous --status=nominal</text>
+    <rect class="cursor" x="586" y="212" width="7.5" height="14" rx="1.5" fill="{t['amber']}"/>
 
     <!-- Bio -->
     {bio_svg}
 
     <!-- Subtle Top Accent Line -->
-    <rect x="0" y="0" width="1200" height="3.5" fill="url(#title-{theme_name})"/>
+    <rect x="0" y="0" width="1200" height="3.5" fill="url(#hero-title-{theme_name})"/>
   </g>
-  <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="20" fill="none" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="20" fill="none" stroke="{t['border']}" stroke-width="1.5"/>
+</svg>
+"""
+
+
+def render_dossier(theme_name: str, fullbody_uri: str) -> str:
+    t = THEMES[theme_name]
+    is_dark = theme_name == "dark"
+    aura_op = "0.78" if is_dark else "0.34"
+
+    rows_svg: list[str] = []
+    for idx, row in enumerate(DOSSIER_ROWS):
+        ry = 68 + idx * 46
+        accent = t[row["accent"]]
+        rows_svg.append(
+            f'<g>'
+            f'<rect x="310" y="{ry}" width="836" height="36" rx="10" fill="{t["pill_bg"]}" stroke="{t["border"]}" stroke-width="1"/>'
+            f'<rect x="322" y="{ry + 7}" width="78" height="22" rx="6" fill="{accent}" fill-opacity="{'0.18' if is_dark else '0.14'}" stroke="{accent}" stroke-opacity="0.55" stroke-width="0.9"/>'
+            f'<text x="361" y="{ry + 22}" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.2" font-weight="700" letter-spacing="0.8" fill="{accent}">{esc(row["tag"])}</text>'
+            f'<text x="416" y="{ry + 22.5}" font-family="{FONT_SANS}" font-size="12.6" fill="{t["text_muted"]}">{esc(row["text"])}</text>'
+            f"</g>"
+        )
+
+    sparks = [
+        (106, 132, 2.2, "0s", "3.4s", t["cyan"]),
+        (124, 118, 1.8, "0.8s", "3.0s", t["teal"]),
+        (98, 106, 1.6, "1.6s", "3.8s", t["amber"]),
+        (114, 96, 2.0, "2.2s", "3.2s", t["cyan"]),
+    ]
+    sparks_svg = "\n    ".join(
+        f'<circle cx="{sx}" cy="{sy}" r="{r}" fill="{col}" opacity="0.85">'
+        f'<animate attributeName="cy" values="{sy};{sy - 26};{sy - 40}" dur="{dur}" begin="{delay}" repeatCount="indefinite"/>'
+        f'<animate attributeName="opacity" values="0;0.9;0" dur="{dur}" begin="{delay}" repeatCount="indefinite"/>'
+        f"</circle>"
+        for sx, sy, r, delay, dur, col in sparks
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="268" viewBox="0 0 1200 268" role="img" aria-label="Operator Dossier">
+  <defs>
+    <radialGradient id="grimoire-glow-{theme_name}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="{aura_op}"/>
+      <stop offset="45%" stop-color="{t['teal']}" stop-opacity="{float(aura_op) * 0.55:.2f}"/>
+      <stop offset="100%" stop-color="{t['card_soft']}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dossier-bg-glow-{theme_name}" cx="15%" cy="55%" r="36%">
+      <stop offset="0%" stop-color="{t['indigo']}" stop-opacity="{'0.18' if is_dark else '0.08'}"/>
+      <stop offset="100%" stop-color="{t['card']}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dossier-bar-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="{t['cyan']}"/>
+      <stop offset="55%" stop-color="{t['teal']}"/>
+      <stop offset="100%" stop-color="{t['amber']}"/>
+    </linearGradient>
+    <clipPath id="dossier-stage-clip-{theme_name}">
+      <rect x="36" y="14" width="234" height="240" rx="14"/>
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes grimoirePulse {{
+      0%, 100% {{ transform: scale(1); opacity: 0.85; }}
+      50% {{ transform: scale(1.16); opacity: 1; }}
+    }}
+    @keyframes dossierDot {{
+      0%, 100% {{ opacity: 1; }}
+      50% {{ opacity: 0.4; }}
+    }}
+    .grimoire-aura {{ transform-origin: 118px 124px; animation: grimoirePulse 4s ease-in-out infinite; }}
+    .dossier-led {{ animation: dossierDot 2.2s ease-in-out infinite; }}
+  </style>
+
+  <rect x="0.75" y="0.75" width="1198.5" height="266.5" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="266.5" rx="18" fill="url(#dossier-bg-glow-{theme_name})"/>
+
+  <!-- Left Showcase Panel with Fullbody Character + Smoking Grimoire Aura -->
+  <g clip-path="url(#dossier-stage-clip-{theme_name})">
+    <rect x="36" y="14" width="234" height="240" rx="14" fill="{t['card_soft']}" stroke="{t['border']}" stroke-width="1.2"/>
+    <rect x="52" y="14" width="60" height="3" rx="1.5" fill="url(#dossier-bar-{theme_name})"/>
+    <!-- Luminous backdrop behind the smoking grimoire so ink smoke reads cleanly in dark mode -->
+    <circle class="grimoire-aura" cx="118" cy="124" r="56" fill="url(#grimoire-glow-{theme_name})"/>
+    <ellipse cx="152" cy="242" rx="52" ry="8" fill="{t['cyan']}" opacity="{'0.18' if is_dark else '0.14'}"/>
+    {sparks_svg}
+    <image href="{fullbody_uri}" x="88" y="20" width="112" height="232" preserveAspectRatio="xMidYMax meet"/>
+  </g>
+  <rect x="36" y="14" width="234" height="240" rx="14" fill="none" stroke="{t['border']}" stroke-width="1.2"/>
+
+  <!-- Right Structured Dossier Panel -->
+  <rect x="290" y="14" width="874" height="240" rx="14" fill="{t['card_soft']}" stroke="{t['border']}" stroke-width="1.2"/>
+  <rect x="310" y="14" width="84" height="3" rx="1.5" fill="url(#dossier-bar-{theme_name})"/>
+  <circle class="dossier-led" cx="318" cy="42" r="4.5" fill="{t['teal']}"/>
+  <text x="332" y="47" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="{t['text']}">OPERATOR DOSSIER</text>
+  <text x="1146" y="47" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="{t['text_dim']}">SYSTEMS  &#8226;  SECURITY  &#8226;  AI</text>
+
+  {"".join(rows_svg)}
 </svg>
 """
 
@@ -652,9 +757,9 @@ def render_telemetry(metrics: dict[str, Any], theme_name: str) -> str:
     t = THEMES[theme_name]
     kpis = [
         ("ANNUAL CONTRIBUTIONS", f"{metrics['total_contributions']:,}", "Last 12 months", t["cyan"]),
-        ("COMMITS &amp; PRS", f"{metrics['commits']:,} / {metrics['prs']:,}", f"{metrics['issues']:,} issues opened", t["violet"]),
-        ("STREAK (NOW / BEST)", f"{metrics['current_streak']}d / {metrics['longest_streak']}d", "Consecutive active days", t["magenta"]),
-        ("PUBLIC REPOS &amp; STARS", f"{metrics['public_repos']} / {metrics['total_stars']}", f"{metrics['followers']} followers", t["emerald"]),
+        ("COMMITS &amp; PRS", f"{metrics['commits']:,} / {metrics['prs']:,}", f"{metrics['issues']:,} issues opened", t["indigo"]),
+        ("STREAK (NOW / BEST)", f"{metrics['current_streak']}d / {metrics['longest_streak']}d", "Consecutive active days", t["teal"]),
+        ("PUBLIC REPOS &amp; STARS", f"{metrics['public_repos']} / {metrics['total_stars']}", f"{metrics['followers']} followers", t["amber"]),
     ]
 
     pod_svg_parts: list[str] = []
@@ -673,13 +778,11 @@ def render_telemetry(metrics: dict[str, Any], theme_name: str) -> str:
             f"</g>"
         )
 
-    # 16-week contribution velocity sparkline (left panel).
     sx, sy, sw, sh = 56, 196, 520, 44
     line_d, area_d, pts = build_sparkline_paths(metrics["recent_weeks"], sx, sy, sw, sh)
     last_x, last_y = pts[-1]
     peak_val = max(metrics["recent_weeks"]) if metrics["recent_weeks"] else 0
 
-    # Top languages neon bar + legend (right panel).
     lx, ly, lw, lh = 626, 196, 518, 12
     bar_parts: list[str] = []
     cur_x = lx
@@ -710,11 +813,11 @@ def render_telemetry(metrics: dict[str, Any], theme_name: str) -> str:
   <defs>
     <linearGradient id="tel-line-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{t['cyan']}"/>
-      <stop offset="50%" stop-color="{t['violet']}"/>
-      <stop offset="100%" stop-color="{t['magenta']}"/>
+      <stop offset="50%" stop-color="{t['teal']}"/>
+      <stop offset="100%" stop-color="{t['indigo']}"/>
     </linearGradient>
     <linearGradient id="tel-area-{theme_name}" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{t['violet']}" stop-opacity="0.32"/>
+      <stop offset="0%" stop-color="{t['teal']}" stop-opacity="0.30"/>
       <stop offset="100%" stop-color="{t['cyan']}" stop-opacity="0.02"/>
     </linearGradient>
     <clipPath id="lang-clip-{theme_name}">
@@ -750,7 +853,7 @@ def render_telemetry(metrics: dict[str, Any], theme_name: str) -> str:
   <text x="576" y="182" text-anchor="end" font-family="{FONT_MONO}" font-size="10.8" font-weight="600" fill="{t['cyan']}">PEAK {peak_val}/WK</text>
   <path d="{area_d}" fill="url(#tel-area-{theme_name})"/>
   <path class="spark-glow" d="{line_d}" fill="none" stroke="url(#tel-line-{theme_name})" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="4" fill="{t['magenta']}">
+  <circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="4" fill="{t['amber']}">
     <animate attributeName="r" values="3.5;6;3.5" dur="2.1s" repeatCount="indefinite"/>
   </circle>
 
@@ -793,10 +896,10 @@ def render_project_card(project: dict[str, Any], repo_data: dict[str, Any] | Non
   <defs>
     <linearGradient id="proj-bar-{slug_id}-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{accent}"/>
-      <stop offset="100%" stop-color="{t['violet']}"/>
+      <stop offset="100%" stop-color="{t['indigo']}"/>
     </linearGradient>
     <radialGradient id="proj-glow-{slug_id}-{theme_name}" cx="92%" cy="10%" r="48%">
-      <stop offset="0%" stop-color="{accent}" stop-opacity="{'0.16' if theme_name == 'dark' else '0.09'}"/>
+      <stop offset="0%" stop-color="{accent}" stop-opacity="{'0.15' if theme_name == 'dark' else '0.09'}"/>
       <stop offset="100%" stop-color="{t['card']}" stop-opacity="0"/>
     </radialGradient>
   </defs>
@@ -852,7 +955,6 @@ def render_stack(theme_name: str) -> str:
             f'<text x="{px + 36}" y="92" font-family="{FONT_MONO}" font-size="11.2" font-weight="700" letter-spacing="0.7" fill="{accent}">{esc(pillar["title"])}</text>'
         )
 
-        # Render pills in clean 2-column grid (or spanning width when label is long).
         cur_x = px + 16
         cur_y = 112
         max_x = px + col_w - 16
@@ -872,7 +974,7 @@ def render_stack(theme_name: str) -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="304" viewBox="0 0 1200 304" role="img" aria-label="Engineering Stack Matrix">
   <rect x="0.75" y="0.75" width="1198.5" height="302.5" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.5"/>
-  <circle cx="48" cy="34" r="4.5" fill="{t['violet']}"/>
+  <circle cx="48" cy="34" r="4.5" fill="{t['indigo']}"/>
   <text x="62" y="39" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="{t['text']}">ENGINEERING STACK MATRIX</text>
   <text x="1160" y="39" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="{t['text_dim']}">4 CORE PILLARS</text>
   {"".join(pillar_svg_parts)}
@@ -887,9 +989,9 @@ def render_divider(theme_name: str) -> str:
     <linearGradient id="div-grad-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="0"/>
       <stop offset="22%" stop-color="{t['cyan']}" stop-opacity="0.85"/>
-      <stop offset="50%" stop-color="{t['violet']}" stop-opacity="0.95"/>
-      <stop offset="78%" stop-color="{t['magenta']}" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="{t['magenta']}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t['teal']}" stop-opacity="0.95"/>
+      <stop offset="78%" stop-color="{t['indigo']}" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="{t['indigo']}" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="div-sweep-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
@@ -905,44 +1007,72 @@ def render_divider(theme_name: str) -> str:
 """
 
 
-def render_footer(theme_name: str) -> str:
+def render_footer(theme_name: str, chibi_uri: str) -> str:
     t = THEMES[theme_name]
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110" role="img" aria-label="Profile Footer">
+    is_dark = theme_name == "dark"
+    aura_op = "0.72" if is_dark else "0.32"
+
+    sparks = [
+        (1022, 82, 1.8, "0s", "3.1s", t["cyan"]),
+        (1036, 70, 1.4, "0.9s", "2.9s", t["teal"]),
+        (1018, 62, 1.5, "1.8s", "3.5s", t["amber"]),
+    ]
+    sparks_svg = "\n    ".join(
+        f'<circle cx="{sx}" cy="{sy}" r="{r}" fill="{col}" opacity="0.85">'
+        f'<animate attributeName="cy" values="{sy};{sy - 18};{sy - 30}" dur="{dur}" begin="{delay}" repeatCount="indefinite"/>'
+        f'<animate attributeName="opacity" values="0;0.9;0" dur="{dur}" begin="{delay}" repeatCount="indefinite"/>'
+        f"</circle>"
+        for sx, sy, r, delay, dur, col in sparks
+    )
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="154" viewBox="0 0 1200 154" role="img" aria-label="Profile Footer">
   <defs>
     <linearGradient id="ft-wave1-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="0.32"/>
-      <stop offset="50%" stop-color="{t['violet']}" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="{t['magenta']}" stop-opacity="0.32"/>
+      <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="0.30"/>
+      <stop offset="50%" stop-color="{t['teal']}" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="{t['indigo']}" stop-opacity="0.30"/>
     </linearGradient>
     <linearGradient id="ft-wave2-{theme_name}" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{t['magenta']}" stop-opacity="0.24"/>
-      <stop offset="50%" stop-color="{t['cyan']}" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="{t['violet']}" stop-opacity="0.24"/>
+      <stop offset="0%" stop-color="{t['indigo']}" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="{t['cyan']}" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="{t['teal']}" stop-opacity="0.22"/>
     </linearGradient>
+    <radialGradient id="ft-chibi-aura-{theme_name}" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="{t['cyan']}" stop-opacity="{aura_op}"/>
+      <stop offset="50%" stop-color="{t['teal']}" stop-opacity="{float(aura_op) * 0.45:.2f}"/>
+      <stop offset="100%" stop-color="{t['bg_alt']}" stop-opacity="0"/>
+    </radialGradient>
     <clipPath id="ft-clip-{theme_name}">
-      <rect width="1200" height="110" rx="16"/>
+      <rect width="1200" height="154" rx="18"/>
     </clipPath>
   </defs>
   <g clip-path="url(#ft-clip-{theme_name})">
-    <rect width="1200" height="110" fill="{t['bg_alt']}"/>
+    <rect width="1200" height="154" fill="{t['bg_alt']}"/>
     <path fill="url(#ft-wave1-{theme_name})">
       <animate attributeName="d" dur="9s" repeatCount="indefinite" values="
-        M0,58 Q300,26 600,58 T1200,58 L1200,110 L0,110 Z;
-        M0,52 Q300,82 600,50 T1200,54 L1200,110 L0,110 Z;
-        M0,58 Q300,26 600,58 T1200,58 L1200,110 L0,110 Z
+        M0,86 Q300,48 600,86 T1200,86 L1200,154 L0,154 Z;
+        M0,78 Q300,114 600,76 T1200,82 L1200,154 L0,154 Z;
+        M0,86 Q300,48 600,86 T1200,86 L1200,154 L0,154 Z
       "/>
     </path>
     <path fill="url(#ft-wave2-{theme_name})">
       <animate attributeName="d" dur="12s" repeatCount="indefinite" values="
-        M0,70 Q300,92 600,66 T1200,72 L1200,110 L0,110 Z;
-        M0,66 Q300,40 600,72 T1200,64 L1200,110 L0,110 Z;
-        M0,70 Q300,92 600,66 T1200,72 L1200,110 L0,110 Z
+        M0,102 Q300,128 600,98 T1200,106 L1200,154 L0,154 Z;
+        M0,96 Q300,66 600,104 T1200,94 L1200,154 L0,154 Z;
+        M0,102 Q300,128 600,98 T1200,106 L1200,154 L0,154 Z
       "/>
     </path>
-    <text x="600" y="42" text-anchor="middle" font-family="{FONT_MONO}" font-size="12" font-weight="600" letter-spacing="0.6" fill="{t['text']}">Engineered with caffeine, curiosity &amp; systems discipline  &#8226;  Live-synced via GitHub Actions</text>
-    <text x="600" y="84" text-anchor="middle" font-family="{FONT_MONO}" font-size="10.8" letter-spacing="0.8" fill="{t['text_muted']}">@The-darknova  &#8226;  CLOUD  &#8226;  SYSTEMS  &#8226;  CYBERSECURITY</text>
+
+    <!-- Arcane Glow + Chibi Mascot on Right -->
+    <circle cx="1032" cy="80" r="46" fill="url(#ft-chibi-aura-{theme_name})"/>
+    {sparks_svg}
+    <image href="{chibi_uri}" x="1010" y="14" width="96" height="140" preserveAspectRatio="xMidYMax meet"/>
+
+    <!-- Centered Sign-off Typography -->
+    <text x="560" y="64" text-anchor="middle" font-family="{FONT_MONO}" font-size="12.5" font-weight="600" letter-spacing="0.6" fill="{t['text']}">Engineered with caffeine, curiosity &amp; systems discipline  &#8226;  Live-synced via GitHub Actions</text>
+    <text x="560" y="114" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" letter-spacing="0.9" fill="{t['text_muted']}">@The-darknova  &#8226;  CLOUD  &#8226;  SYSTEMS  &#8226;  CYBERSECURITY</text>
   </g>
-  <rect x="0.75" y="0.75" width="1198.5" height="108.5" rx="16" fill="none" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="152.5" rx="18" fill="none" stroke="{t['border']}" stroke-width="1.5"/>
 </svg>
 """
 
@@ -955,14 +1085,14 @@ def render_contribution_snake(metrics: dict[str, Any], theme_name: str) -> str:
     cols = max(len(weeks), 1)
     rows = 7
     palette = (
-        ["#161b22", "#3b0764", "#6d28d9", "#a855f7", "#ec4899"]
+        ["#161b22", "#12344d", "#0369a1", "#0ea5e9", "#38bdf8"]
         if is_dark
-        else ["#ebedf0", "#ddd6fe", "#a78bfa", "#7c3aed", "#ec4899"]
+        else ["#ebedf0", "#bae6fd", "#38bdf8", "#0284c7", "#0d9488"]
     )
     snake_colors = (
-        ["#22d3ee", "#06b6d4", "#38bdf8", "#818cf8", "#a855f7", "#c084fc"]
+        ["#38bdf8", "#2dd4bf", "#818cf8", "#f59e0b", "#fbbf24", "#93c5fd"]
         if is_dark
-        else ["#7c3aed", "#6d28d9", "#4f46e5", "#0284c7", "#0891b2", "#22d3ee"]
+        else ["#0284c7", "#0d9488", "#4f46e5", "#d97706", "#f59e0b", "#38bdf8"]
     )
 
     cell = 15
@@ -975,7 +1105,6 @@ def render_contribution_snake(metrics: dict[str, Any], theme_name: str) -> str:
     active_pct = 96.0
     total_dist = float(rows * (cols - 1) + (rows - 1)) if cols > 1 else 1.0
 
-    # Serpentine glide keyframes across all 7 rows (14 vertices).
     glide_stops: list[str] = []
     for r in range(rows):
         y = r * step
@@ -997,7 +1126,6 @@ def render_contribution_snake(metrics: dict[str, Any], theme_name: str) -> str:
     glide_stops.append("99.9% { transform: translate(0px, 0px); opacity: 0; }")
     glide_stops.append("100% { transform: translate(0px, 0px); opacity: 1; }")
 
-    # Bucketed eat animations (56 buckets) so CSS stays compact and crisp.
     num_buckets = 56
     bucket_css: list[str] = []
     for b in range(num_buckets):
@@ -1033,25 +1161,22 @@ def render_contribution_snake(metrics: dict[str, Any], theme_name: str) -> str:
                     f'<rect class="eat-{bucket}" x="{cx:.1f}" y="{cy:.1f}" width="{cell}" height="{cell}" rx="3.5" fill="{palette[lvl]}"/>'
                 )
 
-    # 6 tapering neon snake segments rendered relative to grid origin (start_x, start_y).
     snake_parts: list[str] = []
     for idx in range(5, -1, -1):
         delay = -idx * 0.07
         pad = idx * 0.8
         seg_size = cell - pad * 2
         op = max(0.38, 1.0 - idx * 0.12)
-        stroke = f' stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"' if idx == 0 else ""
+        stroke = ' stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"' if idx == 0 else ""
         snake_parts.append(
             f'<rect class="snake-seg" x="{pad:.1f}" y="{pad:.1f}" width="{seg_size:.1f}" height="{seg_size:.1f}" rx="4" '
             f'fill="{snake_colors[idx]}" opacity="{op:.2f}"{stroke} style="animation-delay:{delay:.2f}s"/>'
         )
-    # Subtle glowing halo on the snake head (index 0).
     snake_parts.append(
         f'<rect class="snake-seg" x="-2.5" y="-2.5" width="{cell + 5}" height="{cell + 5}" rx="5.5" '
         f'fill="none" stroke="{snake_colors[0]}" stroke-width="1.6" opacity="0.55" style="animation-delay:0s"/>'
     )
 
-    # Legend swatches ("Less ... More").
     legend_swatches: list[str] = []
     leg_start_x = 1044
     for i, col in enumerate(palette):
@@ -1081,7 +1206,7 @@ def render_contribution_snake(metrics: dict[str, Any], theme_name: str) -> str:
   <rect x="0.75" y="0.75" width="1198.5" height="224.5" rx="18" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.5"/>
 
   <!-- Section Header -->
-  <circle class="snake-dot" cx="48" cy="32" r="4.5" fill="{t['magenta']}"/>
+  <circle class="snake-dot" cx="48" cy="32" r="4.5" fill="{t['amber']}"/>
   <text x="62" y="37" font-family="{FONT_MONO}" font-size="12.5" font-weight="700" letter-spacing="1.4" fill="{t['text']}">CONTRIBUTION SNAKE</text>
   <text x="1160" y="37" text-anchor="end" font-family="{FONT_MONO}" font-size="11" fill="{t['text_dim']}">{metrics['total_contributions']:,} CONTRIBUTIONS  &#8226;  {cols} WEEKS</text>
 
@@ -1111,16 +1236,21 @@ def write_svg(path: pathlib.Path, content: str) -> None:
 
 def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    bust_uri = load_avatar_data_uri("bust-front.png")
+    fullbody_uri = load_avatar_data_uri("fullbody-pose.png")
+    chibi_uri = load_avatar_data_uri("chibi-pose.png")
+
     token = get_token()
     user = fetch_github_data(token, LOGIN)
     metrics = aggregate_metrics(user)
 
     for theme_name in ("dark", "light"):
-        write_svg(OUT_DIR / f"hero-{theme_name}.svg", render_hero(metrics, theme_name))
+        write_svg(OUT_DIR / f"hero-{theme_name}.svg", render_hero(metrics, theme_name, bust_uri))
+        write_svg(OUT_DIR / f"dossier-{theme_name}.svg", render_dossier(theme_name, fullbody_uri))
         write_svg(OUT_DIR / f"telemetry-{theme_name}.svg", render_telemetry(metrics, theme_name))
         write_svg(OUT_DIR / f"stack-{theme_name}.svg", render_stack(theme_name))
         write_svg(OUT_DIR / f"divider-{theme_name}.svg", render_divider(theme_name))
-        write_svg(OUT_DIR / f"footer-{theme_name}.svg", render_footer(theme_name))
+        write_svg(OUT_DIR / f"footer-{theme_name}.svg", render_footer(theme_name, chibi_uri))
 
         for project in FEATURED_PROJECTS:
             repo_data = metrics["repo_map"].get(project["repo"])
@@ -1132,7 +1262,7 @@ def main() -> int:
         write_svg(OUT_DIR / f"snake-{theme_name}.svg", render_contribution_snake(metrics, theme_name))
 
     print(
-        f"Generated profile SVGs for @{metrics['login']}: "
+        f"Generated 26 profile SVGs for @{metrics['login']}: "
         f"{metrics['total_contributions']} contributions, "
         f"{metrics['current_streak']}d streak (best {metrics['longest_streak']}d), "
         f"{metrics['public_repos']} public repos, {metrics['total_stars']} stars."

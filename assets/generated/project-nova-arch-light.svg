@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="580" height="170" viewBox="0 0 580 170" role="img" aria-label="Nova Arch">
   <defs>
     <linearGradient id="proj-bar-nova_arch-light" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0891b2"/>
-      <stop offset="100%" stop-color="#6d28d9"/>
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#4f46e5"/>
     </linearGradient>
     <radialGradient id="proj-glow-nova_arch-light" cx="92%" cy="10%" r="48%">
-      <stop offset="0%" stop-color="#0891b2" stop-opacity="0.09"/>
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.09"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
   </defs>
@@ -14,8 +14,8 @@
   <rect x="26" y="0.75" width="84" height="3.5" rx="1.75" fill="url(#proj-bar-nova_arch-light)"/>
 
   <!-- Tag Pill -->
-  <rect x="26" y="22" width="120" height="24" rx="12" fill="#f1f5f9" stroke="#0891b2" stroke-opacity="0.55" stroke-width="1"/>
-  <text x="86.0" y="38" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" font-weight="700" letter-spacing="0.7" fill="#0891b2">CUSTOM LINUX</text>
+  <rect x="26" y="22" width="120" height="24" rx="12" fill="#f1f5f9" stroke="#0284c7" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="86.0" y="38" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.2" font-weight="700" letter-spacing="0.7" fill="#0284c7">CUSTOM LINUX</text>
 
   <!-- Repo Link Hint -->
   <text x="554" y="38" text-anchor="end" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11" fill="#64748b">Dec 2026  &#8599;</text>
@@ -31,7 +31,7 @@
   <line x1="26" y1="128" x2="554" y2="128" stroke="#e2e8f0" stroke-width="1"/>
 
   <!-- Bottom Meta -->
-  <circle cx="32" cy="147" r="5" fill="#a855f7"/>
+  <circle cx="32" cy="147" r="5" fill="#818cf8"/>
   <text x="44" y="151" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="600" fill="#0f172a">QML</text>
 
   <text x="165" y="151" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#475569">&#9733; 0</text>
