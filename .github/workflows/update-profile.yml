@@ -1,0 +1,57 @@
+name: Update Profile Telemetry
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-profile.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate live SVG assets
+        env:
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || github.token }}
+          GITHUB_USER: The-darknova
+        run: python3 scripts/generate_assets.py
+
+      - name: Generate contribution snake SVGs
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: The-darknova
+          outputs: |
+            assets/generated/snake-dark.svg?palette=github-dark&color_snake=#22d3ee&color_dots=#161b22,#3b0764,#6d28d9,#a855f7,#ec4899
+            assets/generated/snake-light.svg?palette=github-light&color_snake=#7c3aed&color_dots=#ebedf0,#ddd6fe,#a78bfa,#7c3aed,#ec4899
+
+      - name: Commit and push updated SVGs
+        run: |
+          if [ -n "$(git status --porcelain assets/generated/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/generated/
+            git commit -m "chore(profile): sync live telemetry and contribution snake [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "No asset changes to commit."
+          fi

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="Thedarknova Hero Banner">
+  <defs>
+    <linearGradient id="bg-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="52%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="title-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891b2"/>
+      <stop offset="48%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#db2777"/>
+    </linearGradient>
+    <linearGradient id="aurora-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891b2" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#0891b2" stop-opacity="0.75"/>
+      <stop offset="55%" stop-color="#6d28d9" stop-opacity="0.85"/>
+      <stop offset="82%" stop-color="#db2777" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#db2777" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="nova-glow-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0891b2" stop-opacity="0.22"/>
+      <stop offset="38%" stop-color="#6d28d9" stop-opacity="0.16"/>
+      <stop offset="72%" stop-color="#db2777" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="left-glow-light" cx="15%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#6d28d9" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#f8fafc" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots-light" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cbd5e1" opacity="0.35"/>
+    </pattern>
+    <clipPath id="hero-clip-light">
+      <rect x="0" y="0" width="1200" height="340" rx="20"/>
+    </clipPath>
+  </defs>
+  <style>
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes pulseCore {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes driftRibbon {
+      0%, 100% { transform: translateX(-18px); opacity: 0.55; }
+      50% { transform: translateX(18px); opacity: 0.95; }
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.35); }
+    }
+    .orbit-1 { transform-origin: 975px 168px; animation: spinCW 26s linear infinite; }
+    .orbit-2 { transform-origin: 975px 168px; animation: spinCCW 18s linear infinite; }
+    .orbit-3 { transform-origin: 975px 168px; animation: spinCW 38s linear infinite; }
+    .core { transform-origin: 975px 168px; animation: pulseCore 4.2s ease-in-out infinite; }
+    .cursor { animation: blinkCursor 1.1s steps(1) infinite; }
+    .ribbon { animation: driftRibbon 8s ease-in-out infinite; }
+    .live-dot { transform-origin: 90px 64px; animation: livePulse 2.4s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#hero-clip-light)">
+    <rect width="1200" height="340" rx="20" fill="url(#bg-light)"/>
+    <rect width="1200" height="340" fill="url(#dots-light)"/>
+    <rect width="1200" height="340" fill="url(#left-glow-light)"/>
+    <circle cx="975" cy="168" r="185" fill="url(#nova-glow-light)"/>
+
+    <!-- Flowing Aurora Ribbon -->
+    <g class="ribbon">
+      <path d="M -40 288 Q 220 232 490 278 T 1040 250 T 1260 274 L 1260 350 L -40 350 Z" fill="url(#aurora-light)" opacity="0.10"/>
+      <path d="M -40 296 Q 280 250 560 290 T 1080 264 T 1260 284" fill="none" stroke="url(#aurora-light)" stroke-width="2" opacity="0.55"/>
+    </g>
+
+    <!-- Drifting Starfield -->
+    <circle cx="84" cy="52" r="1.4" fill="#0891b2" opacity="0.50"><animate attributeName="opacity" values="0.2;0.50;0.2" dur="4.2s" begin="0s" repeatCount="indefinite"/></circle>
+    <circle cx="210" cy="38" r="1.1" fill="#6d28d9" opacity="0.50"><animate attributeName="opacity" values="0.2;0.50;0.2" dur="5.1s" begin="1.1s" repeatCount="indefinite"/></circle>
+    <circle cx="430" cy="56" r="1.3" fill="#db2777" opacity="0.50"><animate attributeName="opacity" values="0.2;0.50;0.2" dur="3.9s" begin="0.6s" repeatCount="indefinite"/></circle>
+    <circle cx="615" cy="42" r="1.2" fill="#0891b2" opacity="0.50"><animate attributeName="opacity" values="0.2;0.50;0.2" dur="4.8s" begin="2.0s" repeatCount="indefinite"/></circle>
+    <circle cx="745" cy="78" r="1.5" fill="#6d28d9" opacity="0.50"><animate attributeName="opacity" values="0.2;0.50;0.2" dur="4.4s" begin="0.4s" repeatCount="indefinite"/></circle>
+    <circle cx="830" cy="290" r="1.2" fill="#db2777" opacity="0.50"><animate attributeName="opacity" values="0.2;0.50;0.2" dur="5.0s" begin="1.5s" repeatCount="indefinite"/></circle>
+    <circle cx="540" cy="298" r="1.1" fill="#0891b2" opacity="0.50"><animate attributeName="opacity" values="0.2;0.50;0.2" dur="4.6s" begin="0.8s" repeatCount="indefinite"/></circle>
+    <circle cx="165" cy="292" r="1.3" fill="#059669" opacity="0.50"><animate attributeName="opacity" values="0.2;0.50;0.2" dur="5.4s" begin="1.9s" repeatCount="indefinite"/></circle>
+    <circle cx="1135" cy="62" r="1.6" fill="#0891b2" opacity="0.50"><animate attributeName="opacity" values="0.2;0.50;0.2" dur="4.1s" begin="0.3s" repeatCount="indefinite"/></circle>
+    <circle cx="1152" cy="268" r="1.4" fill="#db2777" opacity="0.50"><animate attributeName="opacity" values="0.2;0.50;0.2" dur="4.9s" begin="1.4s" repeatCount="indefinite"/></circle>
+    <circle cx="890" cy="48" r="1.2" fill="#059669" opacity="0.50"><animate attributeName="opacity" values="0.2;0.50;0.2" dur="4.5s" begin="2.3s" repeatCount="indefinite"/></circle>
+    <circle cx="1060" cy="286" r="1.3" fill="#6d28d9" opacity="0.50"><animate attributeName="opacity" values="0.2;0.50;0.2" dur="5.2s" begin="0.9s" repeatCount="indefinite"/></circle>
+
+    <!-- Orbital Supernova Motif -->
+    <g>
+      <circle cx="975" cy="168" r="126" fill="none" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 7" opacity="0.65"/>
+      <g class="orbit-3">
+        <ellipse cx="975" cy="168" rx="122" ry="52" transform="rotate(-24 975 168)" fill="none" stroke="#0891b2" stroke-width="1.4" opacity="0.52"/>
+        <circle cx="1086" cy="118" r="4" fill="#0891b2"/>
+        <circle cx="864" cy="218" r="3" fill="#db2777"/>
+      </g>
+      <g class="orbit-1">
+        <ellipse cx="975" cy="168" rx="98" ry="42" transform="rotate(32 975 168)" fill="none" stroke="#6d28d9" stroke-width="1.6" opacity="0.68"/>
+        <circle cx="1058" cy="220" r="4.5" fill="#6d28d9"/>
+      </g>
+      <g class="orbit-2">
+        <ellipse cx="975" cy="168" rx="68" ry="68" fill="none" stroke="#db2777" stroke-width="1.2" stroke-dasharray="14 8" opacity="0.55"/>
+        <circle cx="975" cy="100" r="3.5" fill="#059669"/>
+      </g>
+      <g class="core">
+        <circle cx="975" cy="168" r="30" fill="url(#title-light)" opacity="0.22"/>
+        <circle cx="975" cy="168" r="19" fill="#ffffff" stroke="url(#title-light)" stroke-width="2.5"/>
+        <path d="M 975 157 L 978.2 164.8 L 986 168 L 978.2 171.2 L 975 179 L 971.8 171.2 L 964 168 L 971.8 164.8 Z" fill="url(#title-light)"/>
+      </g>
+    </g>
+
+    <!-- Status Pill -->
+    <rect x="72" y="48" width="234" height="32" rx="16" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+    <circle class="live-dot" cx="90" cy="64" r="4.5" fill="#059669"/>
+    <text x="104" y="68.5" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="600" letter-spacing="0.9" fill="#059669">ONLINE</text>
+    <text x="158" y="68.5" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" fill="#64748b">|</text>
+    <text x="172" y="68.5" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="500" letter-spacing="0.5" fill="#475569">@The-darknova</text>
+
+    <!-- Main Title -->
+    <text x="72" y="148" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.6" fill="url(#title-light)">Thedarknova</text>
+
+    <!-- Subtitle -->
+    <text x="74" y="182" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="14.5" font-weight="600" letter-spacing="0.8" fill="#0f172a">Cloud  <tspan fill="#0891b2">&#8226;</tspan>  Systems  <tspan fill="#6d28d9">&#8226;</tspan>  Cybersecurity  <tspan fill="#db2777">&#8226;</tspan>  Agentic Engineering</text>
+
+    <!-- Terminal Prompt Line -->
+    <text x="74" y="210" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" fill="#0891b2">$&gt;</text>
+    <text x="96" y="210" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12.5" fill="#64748b">telemetry.sync --scope=public --mode=autonomous --status=nominal</text>
+    <rect class="cursor" x="580" y="198" width="7.5" height="14" rx="1.5" fill="#db2777"/>
+
+    <!-- Bio -->
+    <text x="72" y="236" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.5" fill="#475569" font-weight="400">An IT Engineer fueled by caffeine who traded peace of mind for a</text>
+    <text x="72" y="260" font-family="'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15.5" fill="#475569" font-weight="400">passion for Cloud, Systems, and Cybersecurity.</text>
+
+    <!-- Subtle Top Accent Line -->
+    <rect x="0" y="0" width="1200" height="3.5" fill="url(#title-light)"/>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="20" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+</svg>

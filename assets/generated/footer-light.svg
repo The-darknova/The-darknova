@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="110" viewBox="0 0 1200 110" role="img" aria-label="Profile Footer">
+  <defs>
+    <linearGradient id="ft-wave1-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0891b2" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#6d28d9" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#db2777" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="ft-wave2-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#db2777" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#0891b2" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#6d28d9" stop-opacity="0.24"/>
+    </linearGradient>
+    <clipPath id="ft-clip-light">
+      <rect width="1200" height="110" rx="16"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#ft-clip-light)">
+    <rect width="1200" height="110" fill="#f1f5f9"/>
+    <path fill="url(#ft-wave1-light)">
+      <animate attributeName="d" dur="9s" repeatCount="indefinite" values="
+        M0,58 Q300,26 600,58 T1200,58 L1200,110 L0,110 Z;
+        M0,52 Q300,82 600,50 T1200,54 L1200,110 L0,110 Z;
+        M0,58 Q300,26 600,58 T1200,58 L1200,110 L0,110 Z
+      "/>
+    </path>
+    <path fill="url(#ft-wave2-light)">
+      <animate attributeName="d" dur="12s" repeatCount="indefinite" values="
+        M0,70 Q300,92 600,66 T1200,72 L1200,110 L0,110 Z;
+        M0,66 Q300,40 600,72 T1200,64 L1200,110 L0,110 Z;
+        M0,70 Q300,92 600,66 T1200,72 L1200,110 L0,110 Z
+      "/>
+    </path>
+    <text x="600" y="42" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="12" font-weight="600" letter-spacing="0.6" fill="#0f172a">Engineered with caffeine, curiosity &amp; systems discipline  &#8226;  Live-synced via GitHub Actions</text>
+    <text x="600" y="84" text-anchor="middle" font-family="'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.8" letter-spacing="0.8" fill="#475569">@The-darknova  &#8226;  CLOUD  &#8226;  SYSTEMS  &#8226;  CYBERSECURITY</text>
+  </g>
+  <rect x="0.75" y="0.75" width="1198.5" height="108.5" rx="16" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+</svg>
